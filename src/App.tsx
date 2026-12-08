@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { Droplets, Menu, X, Phone, MapPin, Clock, ShieldCheck, Package, Users, Wallet, LogOut, LayoutDashboard, ShoppingCart, RotateCcw, ClipboardList, Settings, Plus, Search, LoaderCircle } from 'lucide-react'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || 'https://ovxrukhzwpuocminqvcx.supabase.co'
+const supabaseKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || 'sb_publishable_CkK25i5BTZm3hB21Fez5Cw_hH-qHDTe'
 const whatsapp = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '6282144733128'
 const supabase: SupabaseClient | null = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
 const money = (n:number) => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n || 0)
