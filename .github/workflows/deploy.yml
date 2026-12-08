@@ -1,4 +1,4 @@
-name: Deploy Depot Damai to GitHub Pages
+name: Deploy Depo Damai to GitHub Pages
 on:
   push:
     branches: [main]
