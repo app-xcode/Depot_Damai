@@ -4,7 +4,7 @@ import { Droplets, Menu, X, Phone, MapPin, Clock, ShieldCheck, Package, Users, W
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
-const whatsapp = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || ''
+const whatsapp = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '6282144733128'
 const supabase: SupabaseClient | null = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
 const money = (n:number) => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n || 0)
 type Member={id:string;name:string;phone:string;address:string;created_at:string}
