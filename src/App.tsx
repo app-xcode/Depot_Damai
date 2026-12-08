@@ -28,7 +28,7 @@ export default function App(){
   supabase.from('gallon_returns').select('*, gallon_loans(member_id,members(name))').order('created_at',{ascending:false}).limit(300),
   supabase.from('inventory').select('total_gallons').eq('id',true).maybeSingle(),
   supabase.from('business_settings').select('*').eq('id',true).maybeSingle()
- ]);const err=[m,p,s,l,r,i,b].find(x=>x.error);if(err)setNotice(err.error.message);else setNotice('');setMembers(m.data||[]);setProducts(p.data||[]);setSales(s.data||[]);setLoans(l.data||[]);setReturns(r.data||[]);setInventory(i.data?.total_gallons||0);if(b.data)setSettings(b.data);setBusy(false)}
+ ]);const err=[m,p,s,l,r,i,b].find(x=>x.error);if(err)setNotice(err.error?.message||'Gagal memuat sebagian data');else setNotice('');setMembers(m.data||[]);setProducts(p.data||[]);setSales(s.data||[]);setLoans(l.data||[]);setReturns(r.data||[]);setInventory(i.data?.total_gallons||0);if(b.data)setSettings(b.data);setBusy(false)}
  async function signIn(e:React.FormEvent){e.preventDefault();setBusy(true);setError('');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setError(error.message);setBusy(false)}
  async function signOut(){await supabase.auth.signOut();setSession(null);setRole('');setLogin(false)}
  function notify(message:string){setNotice(message);window.setTimeout(()=>setNotice(''),4500)}
