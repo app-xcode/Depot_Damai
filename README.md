@@ -1,6 +1,6 @@
-# Depot Damai
+# Depo Damai
 
-Aplikasi web manajemen depot air minum: website pelanggan, pemesanan WhatsApp, dashboard admin, transaksi penjualan, inventaris galon, peminjaman dan pengembalian.
+Aplikasi web manajemen depo air minum: website pelanggan, pemesanan WhatsApp, dashboard admin, transaksi penjualan, inventaris galon, peminjaman dan pengembalian.
 
 ## Stack
 - React + Vite + TypeScript
