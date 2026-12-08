@@ -1,4 +1,4 @@
--- Depot Damai initial schema
+-- Depo Damai initial schema
 create extension if not exists pgcrypto;
 
 create table public.user_roles (
@@ -15,7 +15,7 @@ as $$ select exists(select 1 from public.user_roles r where r.user_id = (select 
 
 create table public.business_settings (
  id boolean primary key default true check (id),
- business_name text not null default 'Depot Damai',
+ business_name text not null default 'Depo Damai',
  whatsapp_number text not null default '',
  address text not null default '',
  description text not null default '',
