@@ -211,13 +211,14 @@ alter table public.gallon_returns enable row level security;
 alter table public.stock_movements enable row level security;
 alter table public.online_orders enable row level security;
 
-create policy "roles read self or admin" on public.user_roles for select to authenticated using(user_id=(select auth.uid()) or public.is_admin());
+create policy "roles read self or admin" on public.user_roles for select to authenticated using(user_id=(select auth.uid()));
 create policy "settings public read" on public.business_settings for select to anon,authenticated using(true);
 create policy "settings admin update" on public.business_settings for all to authenticated using(public.is_admin()) with check(public.is_admin());
 create policy "members staff access" on public.members for all to authenticated using(public.is_staff()) with check(public.is_staff());
 create policy "products public active read" on public.products for select to anon,authenticated using(is_active or public.is_staff());
 create policy "products staff manage" on public.products for all to authenticated using(public.is_staff()) with check(public.is_staff());
 create policy "inventory staff read" on public.inventory for select to authenticated using(public.is_staff());
+create policy "inventory admin update" on public.inventory for update to authenticated using(public.is_admin()) with check(public.is_admin());
 create policy "sales staff access" on public.sales for all to authenticated using(public.is_staff()) with check(public.is_staff());
 create policy "sale items staff access" on public.sale_items for all to authenticated using(public.is_staff()) with check(public.is_staff());
 create policy "loans staff access" on public.gallon_loans for all to authenticated using(public.is_staff()) with check(public.is_staff());
@@ -228,5 +229,6 @@ create policy "orders staff access" on public.online_orders for all to authentic
 grant usage on schema public to anon, authenticated;
 grant select on public.business_settings, public.products to anon, authenticated;
 grant select,insert,update,delete on public.user_roles,public.members,public.products,public.business_settings,public.sales,public.sale_items,public.gallon_loans,public.gallon_returns,public.online_orders to authenticated;
-grant select on public.inventory,public.stock_movements to authenticated;
+grant select,update on public.inventory to authenticated;
+grant select on public.stock_movements to authenticated;
 grant execute on function public.create_gallon_loan(uuid,integer,text),public.return_gallons(uuid,integer,text),public.create_stock_adjustment(integer,text),public.create_sale(uuid,text,numeric,numeric,text,jsonb,text),public.set_initial_stock(integer,text) to authenticated;
